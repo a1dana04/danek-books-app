@@ -17,18 +17,21 @@ jobs:
       APP_VERSION_CODE: ${{ github.run_number }}
       APP_VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      - name: Проверить Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
 
       - name: Установить зависимости
         run: npm ci
@@ -67,7 +70,7 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk out/DanekBooks.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/DanekBooks.aab
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: DanekBooks-${{ env.APP_VERSION_NAME }}
           path: danek-upload/out/*
